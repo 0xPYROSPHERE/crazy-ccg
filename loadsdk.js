@@ -12,7 +12,7 @@ const sdkElem = document.createElement('script');
 sdkElem.type = 'text/javascript';
 sdkElem.src = '../sdk.min.js';
 sdkElem.onload = sdkInit;
-document.body.appendChild(sdkElem);
+//document.body.appendChild(sdkElem);
 
 function installListeners() {
   debug('Install listeners');
@@ -122,7 +122,7 @@ function sdkInit() {
     }
     return new Promise((resolve) => {
       adPromiseResolve = resolve;
-      resolveAd();
+      //resolveAd();
     });
   };
 
