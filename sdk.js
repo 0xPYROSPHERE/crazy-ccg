@@ -647,9 +647,7 @@
                         this.postMessage("sdkGameLoadingStart", {});
                 }
                 async sdkGameLoadingStop() {
-                    (0, u.debug)("Requesting stop of game loading from sdk"),
-                        await this.ensureInit(),
-                        this.postMessage("sdkGameLoadingStop", {});
+                    return;
                 }
                 sendInit() {
                     const e = { type: "init", data: { version: "1.30.0", sdkType: "js" } };
