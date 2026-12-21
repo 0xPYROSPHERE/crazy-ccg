@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<!-- Ultimate Game Stash file--> 
-<!-- For the regularly updating doc go to https://docs.google.com/document/d/1_FmH3BlSBQI7FGgAQL59-ZPe8eCxs35wel6JUyVaG8Q/ -->
+
 <html lang="en-us">
-  <base href="https://cdn.jsdelivr.net/gh/bubbls/UGS-Assets@9cf433220236bb0471ab3a68ec8fe3e0a2799e36/haunted-school/">
+  <base href="https://cdn.jsdelivr.net/gh/0xPYROSPHERE/crazy-ccg@03b5c14e99e1cb56821975eab1ee58658fea2c9b/hauntedschool/">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
@@ -10,8 +9,8 @@
     <script>
         window.fileMergerConfig = {
             files: [
-                {name: "d21c95e37d0c4b5b0a6c9189aeafdb4c.data", parts: 4},
-                {name: "ab206082a6481ca7afc3e8fb78d8e569.wasm", parts: 2}
+                {name: "d21c95e37d0c4b5b0a6c9189aeafdb4c.data.br", parts: 4},
+                {name: "ab206082a6481ca7afc3e8fb78d8e569.wasm.br", parts: 2}
             ],
             basePath: "Build/",
             debug: true
@@ -646,9 +645,9 @@
         const canvas = document.querySelector("#unity-canvas");
         const loaderUrl = "Build/be5c8a837410560f3ca8989808c21df4.js";
         const config = {
-            dataUrl: "Build/d21c95e37d0c4b5b0a6c9189aeafdb4c.data",
+            dataUrl: "Build/d21c95e37d0c4b5b0a6c9189aeafdb4c.data.br",
             frameworkUrl: "Build/9d1367265b5f606c3643cb09fc403c5f.js",
-            codeUrl: "Build/ab206082a6481ca7afc3e8fb78d8e569.wasm",
+            codeUrl: "Build/ab206082a6481ca7afc3e8fb78d8e569.wasm.br",
             streamingAssetsUrl: "StreamingAssets",
             companyName: "Haunted School",
             productName: "Haunted School",
@@ -659,6 +658,7 @@
         script.onload = () => {
             createUnityInstance(canvas, config, (progress) => {}).then((unityInstance) => {
             window.gameInstance = unityInstance;
+            document.getElementById("loading-text").style.display = "none";
             }).catch((message) => alert(message));
         };
         document.body.appendChild(script);
