@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="en-us">
-  <base href="https://cdn.jsdelivr.net/gh/0xPYROSPHERE/crazy-ccg@d4062c0a829e84fbea0847ae09333548c6bf8bef/hauntedschool/">
+  <base href="https://cdn.jsdelivr.net/gh/0xPYROSPHERE/crazy-ccg@33b01922c264b680c9bfe02d7677287b4e3901e5/hauntedschool/">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
@@ -334,8 +334,7 @@
                         }
                         ,
                         window.getUnityCanvas = function() {
-                            return window.canvas || (window.canvas = document.getElementById("unity-canvas")),
-                            window.canvas
+                            return document.getElementById("unity-canvas");
                         }
                         ;
                         const i = Element.prototype.requestPointerLock;
@@ -643,25 +642,47 @@
     <canvas id="unity-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;outline:none"></canvas>
     <script>
         const canvas = document.querySelector("#unity-canvas");
-        const loaderUrl = "Build/be5c8a837410560f3ca8989808c21df4.js";
-        const config = {
-            dataUrl: "Build/d21c95e37d0c4b5b0a6c9189aeafdb4c.data",
-            frameworkUrl: "Build/9d1367265b5f606c3643cb09fc403c5f.js",
-            codeUrl: "Build/ab206082a6481ca7afc3e8fb78d8e569.wasm",
-            streamingAssetsUrl: "StreamingAssets",
-            companyName: "Haunted School",
-            productName: "Haunted School",
-            productVersion: "1.0.0"
+        window.config = {
+            "type": "unity2020config",
+            "loaderOptions": {
+                "showProgress": true,
+                "unityLoaderUrl": "Build/be5c8a837410560f3ca8989808c21df4.js",
+                "unityConfigOptions": {
+                    "codeUrl": "Build/ab206082a6481ca7afc3e8fb78d8e569.wasm",
+                    "dataUrl": "Build/d21c95e37d0c4b5b0a6c9189aeafdb4c.data",
+                    "frameworkUrl": "Build/9d1367265b5f606c3643cb09fc403c5f.js"
+                }
+            },
+            "unityConfig": {
+                "codeUrl": "Build/ab206082a6481ca7afc3e8fb78d8e569.wasm",
+                "dataUrl": "Build/d21c95e37d0c4b5b0a6c9189aeafdb4c.data",
+                "frameworkUrl": "Build/9d1367265b5f606c3643cb09fc403c5f.js",
+                "companyName": "CrazyGames",
+                "productName": "haunted-school---horror-game",
+                "productVersion": "1.0"
+            },
+            "oldSdkInitObject": {
+                "gameLink": "https://www.crazygames.com/game/haunted-school---horror-game",
+                "userInfo": {
+                    "countryCode": "US",
+                    "locale": "en-US",
+                    "device": {
+                        "type": "desktop"
+                    },
+                    "os": {
+                        "name": "Windows",
+                        "version": "10"
+                    },
+                    "browser": {
+                        "name": "Chrome",
+                        "version": "159.0.0.0"
+                    }
+                }
+            },
+            "isIos": false,
+            "isOfflineGaming": false
         };
-        const script = document.createElement("script");
-        script.src = loaderUrl;
-        script.onload = () => {
-            createUnityInstance(canvas, config, (progress) => {}).then((unityInstance) => {
-            window.gameInstance = unityInstance;
-            document.getElementById("loading-text").style.display = "none";
-            }).catch((message) => alert(message));
-        };
-        document.body.appendChild(script);
+        window.loadGame();
     </script>
     <script>
     function resizeCanvas() {
